@@ -28,8 +28,15 @@ try {
   if (!sets.sets || sets.sets.length !== 3) throw new Error("sets failed");
   const deck = await fetch(`http://127.0.0.1:${port}/api/deck/soft`).then((r) => r.json());
   if (!deck.categories?.DESIRE?.length) throw new Error("deck failed");
+  const staticDeck = await fetch(
+    `http://127.0.0.1:${port}/asset/deep_sex_questions_soft.json`,
+  ).then((r) => r.json());
+  if (!staticDeck.categories?.DESIRE?.length) throw new Error("static asset failed");
   const html = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.text());
   if (!html.includes("Truth or Deep")) throw new Error("html failed");
+  if (!html.includes("./app.js") || !html.includes("./styles.css")) {
+    throw new Error("html should use relative asset paths");
+  }
   console.log("smoke ok");
   process.exitCode = 0;
 } catch (err) {

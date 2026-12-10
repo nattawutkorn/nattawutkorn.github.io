@@ -69,9 +69,7 @@ function listSets() {
   });
 }
 
-function serveStatic(reqPath, res) {
-  const rel = reqPath === "/" ? "/index.html" : reqPath;
-  const full = safeJoin(publicDir, rel);
+function serveFile(full, res) {
   if (!full || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     send(res, 404, "Not found");
     return;
@@ -79,6 +77,20 @@ function serveStatic(reqPath, res) {
   const ext = path.extname(full).toLowerCase();
   const type = MIME[ext] || "application/octet-stream";
   send(res, 200, fs.readFileSync(full), type);
+}
+
+function serveStatic(reqPath, res) {
+  const rel = reqPath === "/" ? "/index.html" : reqPath;
+  serveFile(safeJoin(publicDir, rel), res);
+}
+
+function serveAsset(reqPath, res) {
+  const rel = reqPath.replace(/^\/asset\/?/, "");
+  if (!rel || rel.includes("\0")) {
+    send(res, 404, "Not found");
+    return;
+  }
+  serveFile(safeJoin(assetDir, rel), res);
 }
 
 const server = http.createServer((req, res) => {
@@ -99,6 +111,11 @@ const server = http.createServer((req, res) => {
         return;
       }
       send(res, 200, JSON.stringify(data), MIME[".json"]);
+      return;
+    }
+
+    if (req.method === "GET" && (pathname === "/asset" || pathname.startsWith("/asset/"))) {
+      serveAsset(pathname, res);
       return;
     }
 

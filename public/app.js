@@ -13,6 +13,13 @@ const LEVEL_EMOJI = {
   hard: "⚡",
 };
 
+/** Static deck files (GitHub Pages + local). */
+const SET_FILES = {
+  soft: "deep_sex_questions_soft.json",
+  medium: "deep_sex_questions_medium.json",
+  hard: "deep_sex_questions_hard.json",
+};
+
 const els = {
   home: document.getElementById("view-home"),
   play: document.getElementById("view-play"),
@@ -30,6 +37,9 @@ const els = {
   btnShuffle: document.getElementById("btn-shuffle"),
 };
 
+/** @type {Record<string, { id: string, meta: object, categories: Record<string, string[]> }>} */
+const deckCache = {};
+
 /** @type {{ id: string, meta: object, categories: Record<string, string[]> } | null} */
 let deck = null;
 /** @type {string[]} */
@@ -39,6 +49,11 @@ let pile = [];
 let drawn = 0;
 let total = 0;
 let current = null;
+
+/** Resolve asset URL relative to the current page (works on /repo/ project Pages). */
+function assetUrl(fileName) {
+  return new URL(`./asset/${fileName}`, window.location.href).href;
+}
 
 function shuffle(arr) {
   const a = [...arr];
@@ -157,11 +172,31 @@ function showHome() {
   deck = null;
 }
 
-async function startSet(id, summary) {
-  const res = await fetch(`/api/deck/${encodeURIComponent(id)}`);
+function summarizeDeck(id, data) {
+  return {
+    id,
+    name_th: data?.meta?.name_th ?? id,
+    description: data?.meta?.description ?? "",
+    total_cards: data?.meta?.total_cards ?? 0,
+    categories: data?.meta?.categories ?? Object.keys(data?.categories ?? {}),
+  };
+}
+
+async function fetchDeck(id) {
+  if (deckCache[id]) return deckCache[id];
+  const file = SET_FILES[id];
+  if (!file) throw new Error("Unknown set");
+  const res = await fetch(assetUrl(file));
   if (!res.ok) throw new Error("โหลดคำถามไม่สำเร็จ");
-  deck = await res.json();
-  deck.id = id;
+  const data = await res.json();
+  data.id = id;
+  deckCache[id] = data;
+  return data;
+}
+
+async function startSet(id, summary) {
+  const data = await fetchDeck(id);
+  deck = data;
 
   const cats = deck.meta?.categories || Object.keys(deck.categories || {});
   activeCategories = [...cats];
@@ -176,12 +211,17 @@ async function startSet(id, summary) {
 }
 
 async function loadHome() {
-  const res = await fetch("/api/sets");
-  if (!res.ok) throw new Error("โหลดระดับไม่สำเร็จ");
-  const data = await res.json();
+  const ids = Object.keys(SET_FILES);
+  const sets = [];
+
+  for (const id of ids) {
+    const data = await fetchDeck(id);
+    sets.push(summarizeDeck(id, data));
+  }
+
   els.setGrid.innerHTML = "";
 
-  for (const set of data.sets) {
+  for (const set of sets) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "set-card";
