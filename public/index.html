@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a0b16" />
+    <title>Truth or Deep</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <span class="logo">♥</span>
+          <div>
+            <h1>Truth or Deep</h1>
+            <p class="tagline">คำถามลึกสำหรับคู่ — เลือกความเข้ม แล้วจั่วการ์ด</p>
+          </div>
+        </div>
+        <button type="button" id="btn-home" class="ghost" hidden>เปลี่ยนระดับ</button>
+      </header>
+
+      <main>
+        <!-- Level select -->
+        <section id="view-home" class="view">
+          <p class="lead">เลือกความเข้มของคำถาม</p>
+          <div id="set-grid" class="set-grid" role="list"></div>
+          <p class="hint">เล่นด้วยกันสองคน · เคารพขอบเขต · หยุดได้ทุกเมื่อ</p>
+        </section>
+
+        <!-- Play -->
+        <section id="view-play" class="view" hidden>
+          <div class="toolbar">
+            <div class="level-pill" id="level-pill"></div>
+            <div class="stats">
+              <span id="drawn-count">0</span>/<span id="total-count">0</span> การ์ด
+            </div>
+          </div>
+
+          <div class="filters" id="category-filters" aria-label="หมวดหมู่"></div>
+
+          <article class="card" id="card" aria-live="polite">
+            <div class="card-inner" id="card-inner">
+              <div class="card-meta">
+                <span class="cat-badge" id="card-cat">—</span>
+                <span class="card-index" id="card-index"></span>
+              </div>
+              <p class="card-text" id="card-text">กด “จั่วการ์ด” เพื่อเริ่ม</p>
+            </div>
+          </article>
+
+          <div class="actions">
+            <button type="button" id="btn-draw" class="primary">จั่วการ์ด</button>
+            <button type="button" id="btn-shuffle" class="secondary">สับใหม่</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <span>Consent first · Soft / Medium / Hard</span>
+      </footer>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

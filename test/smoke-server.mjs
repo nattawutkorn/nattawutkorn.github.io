@@ -1,0 +1,40 @@
+import { spawn } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const port = 34567;
+const child = spawn(process.execPath, ["src/index.js"], {
+  cwd: root,
+  env: { ...process.env, PORT: String(port) },
+  stdio: ["ignore", "pipe", "pipe"],
+});
+
+let out = "";
+child.stdout.on("data", (d) => {
+  out += d.toString();
+});
+child.stderr.on("data", (d) => {
+  out += d.toString();
+});
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+try {
+  await sleep(600);
+  const sets = await fetch(`http://127.0.0.1:${port}/api/sets`).then((r) => r.json());
+  if (!sets.sets || sets.sets.length !== 3) throw new Error("sets failed");
+  const deck = await fetch(`http://127.0.0.1:${port}/api/deck/soft`).then((r) => r.json());
+  if (!deck.categories?.DESIRE?.length) throw new Error("deck failed");
+  const html = await fetch(`http://127.0.0.1:${port}/`).then((r) => r.text());
+  if (!html.includes("Truth or Deep")) throw new Error("html failed");
+  console.log("smoke ok");
+  process.exitCode = 0;
+} catch (err) {
+  console.error("smoke failed:", err.message, "\nserver:", out);
+  process.exitCode = 1;
+} finally {
+  child.kill("SIGTERM");
+}
