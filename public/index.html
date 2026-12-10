@@ -3,63 +3,162 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1a0b16" />
-    <title>Truth or Deep</title>
+    <meta name="theme-color" content="#faf6f1" />
+    <title>ใจใกล้กัน · Deep Talk</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <div class="bg"></div>
+  <body class="theme-select">
+    <div class="bg" aria-hidden="true"></div>
     <div class="app">
-      <header class="top">
-        <div class="brand">
-          <span class="logo">♥</span>
-          <div>
-            <h1>Truth or Deep</h1>
-            <p class="tagline">คำถามลึกสำหรับคู่ — เลือกความเข้ม แล้วจั่วการ์ด</p>
+      <!-- ── Mode select ── -->
+      <section id="view-mode" class="view view-mode">
+        <header class="mode-hero">
+          <div class="mode-logo" aria-hidden="true">♥</div>
+          <h1 class="mode-title">ใจใกล้กัน</h1>
+          <p class="mode-sub">Deep Talk Card Game</p>
+          <p class="mode-lead">เลือกประเภทคำถามเพื่อเริ่มต้น</p>
+        </header>
+
+        <div class="mode-grid" role="list">
+          <button type="button" class="mode-card mode-normal" id="btn-mode-normal" role="listitem">
+            <span class="mode-icon" aria-hidden="true">💬</span>
+            <span class="mode-name">1. คำถามทั่วไป</span>
+            <span class="mode-desc">Deep Talk สำหรับคู่รัก · อบอุ่น เข้าใจกันลึกขึ้น</span>
+            <span class="mode-meta">ไม่ 18+ · หลายหมวด</span>
+          </button>
+
+          <button type="button" class="mode-card mode-adult" id="btn-mode-adult" role="listitem">
+            <span class="mode-icon" aria-hidden="true">🔥</span>
+            <span class="mode-name">2. คำถาม 18+</span>
+            <span class="mode-desc">Truth or Deep · เลือกความเข้ม Soft / Medium / Hard</span>
+            <span class="mode-meta">สำหรับผู้ใหญ่ · เคารพขอบเขต</span>
+          </button>
+        </div>
+
+        <p class="mode-hint">เล่นด้วยกันสองคน · เคารพขอบเขต · หยุดได้ทุกเมื่อ</p>
+      </section>
+
+      <!-- ── 18+ level select ── -->
+      <section id="view-home" class="view" hidden>
+        <header class="top top-adult">
+          <div class="brand">
+            <span class="logo">♥</span>
+            <div>
+              <h1>Truth or Deep</h1>
+              <p class="tagline">คำถามลึกสำหรับคู่ — เลือกความเข้ม แล้วจั่วการ์ด</p>
+            </div>
+          </div>
+          <button type="button" id="btn-back-mode-adult" class="ghost">← เปลี่ยนประเภท</button>
+        </header>
+
+        <p class="lead">เลือกความเข้มของคำถาม</p>
+        <div id="set-grid" class="set-grid" role="list"></div>
+        <p class="hint">Consent first · Soft / Medium / Hard</p>
+      </section>
+
+      <!-- ── Normal (Deep Talk) play ── -->
+      <section id="view-normal" class="view view-normal" hidden>
+        <header class="n-header">
+          <button type="button" id="btn-back-mode-normal" class="n-back" aria-label="กลับ">←</button>
+          <div class="n-brand">
+            <h1>ใจใกล้กัน <span class="n-heart" aria-hidden="true">♡</span></h1>
+            <p>Deep Talk Card Game</p>
+          </div>
+        </header>
+
+        <div class="n-stats-row">
+          <div class="n-stat-box">
+            <div class="n-stat-label">
+              <span class="n-deck-icon" aria-hidden="true"></span>
+              การ์ดคงเหลือ
+            </div>
+            <div class="n-stat-value"><span id="n-remaining">0</span> <small>ใบ</small></div>
+          </div>
+          <div class="n-cat-box">
+            <label class="n-cat-label" for="n-cat-select">หมวดหมู่</label>
+            <select id="n-cat-select" class="n-cat-select" aria-label="เลือกหมวดหมู่"></select>
           </div>
         </div>
-        <button type="button" id="btn-home" class="ghost" hidden>เปลี่ยนระดับ</button>
-      </header>
 
-      <main>
-        <!-- Level select -->
-        <section id="view-home" class="view">
-          <p class="lead">เลือกความเข้มของคำถาม</p>
-          <div id="set-grid" class="set-grid" role="list"></div>
-          <p class="hint">เล่นด้วยกันสองคน · เคารพขอบเขต · หยุดได้ทุกเมื่อ</p>
-        </section>
+        <article class="n-card" id="n-card" aria-live="polite">
+          <div class="n-card-banner" id="n-card-cat">—</div>
+          <div class="n-card-heart" aria-hidden="true">♥</div>
+          <p class="n-card-text" id="n-card-text">เลือกหมวด แล้วกดสุ่มใบต่อไป</p>
+          <div class="n-card-deco" aria-hidden="true">
+            <span class="n-deco-line"></span>
+            <span class="n-deco-heart">♥</span>
+            <span class="n-deco-line"></span>
+          </div>
+          <div class="n-card-art" aria-hidden="true">
+            <svg viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 55 C40 40, 55 35, 70 45 C85 35, 100 40, 100 55 C100 70, 70 78, 70 78 C70 78, 40 70, 40 55Z" stroke="currentColor" stroke-width="1.2" fill="rgba(232,180,184,0.15)"/>
+              <path d="M100 55 C100 40, 115 35, 130 45 C145 35, 160 40, 160 55 C160 70, 130 78, 130 78 C130 78, 100 70, 100 55Z" stroke="currentColor" stroke-width="1.2" fill="rgba(232,180,184,0.2)"/>
+              <path d="M20 50 Q35 20 50 35 Q40 50 55 60" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+              <path d="M180 50 Q165 20 150 35 Q160 50 145 60" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+            </svg>
+          </div>
+        </article>
 
-        <!-- Play -->
-        <section id="view-play" class="view" hidden>
-          <div class="toolbar">
-            <div class="level-pill" id="level-pill"></div>
-            <div class="stats">
-              <span id="drawn-count">0</span>/<span id="total-count">0</span> การ์ด
+        <div class="n-actions">
+          <button type="button" id="n-btn-draw" class="n-btn n-btn-primary">
+            <span class="n-btn-ico" aria-hidden="true">▣</span>
+            สุ่มใบต่อไป
+            <span class="n-btn-arrow" aria-hidden="true">›</span>
+          </button>
+          <button type="button" id="n-btn-shuffle" class="n-btn n-btn-outline">
+            <span aria-hidden="true">⇄</span> สับไฟใหม่
+            <span aria-hidden="true">↻</span>
+          </button>
+          <button type="button" id="n-btn-restart" class="n-btn n-btn-outline">
+            <span aria-hidden="true">↻</span> เริ่มต้นใหม่
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+
+        <p class="n-footer">ฟังกันด้วยใจ · เข้าใจกันมากขึ้นทุกวัน</p>
+      </section>
+
+      <!-- ── 18+ play ── -->
+      <section id="view-play" class="view" hidden>
+        <header class="top top-adult">
+          <div class="brand">
+            <span class="logo">♥</span>
+            <div>
+              <h1>Truth or Deep</h1>
+              <p class="tagline">คำถามลึกสำหรับคู่</p>
             </div>
           </div>
+          <button type="button" id="btn-home" class="ghost">เปลี่ยนระดับ</button>
+        </header>
 
-          <div class="filters" id="category-filters" aria-label="หมวดหมู่"></div>
-
-          <article class="card" id="card" aria-live="polite">
-            <div class="card-inner" id="card-inner">
-              <div class="card-meta">
-                <span class="cat-badge" id="card-cat">—</span>
-                <span class="card-index" id="card-index"></span>
-              </div>
-              <p class="card-text" id="card-text">กด “จั่วการ์ด” เพื่อเริ่ม</p>
-            </div>
-          </article>
-
-          <div class="actions">
-            <button type="button" id="btn-draw" class="primary">จั่วการ์ด</button>
-            <button type="button" id="btn-shuffle" class="secondary">สับใหม่</button>
+        <div class="toolbar">
+          <div class="level-pill" id="level-pill"></div>
+          <div class="stats">
+            <span id="drawn-count">0</span>/<span id="total-count">0</span> การ์ด
           </div>
-        </section>
-      </main>
+        </div>
 
-      <footer class="foot">
-        <span>Consent first · Soft / Medium / Hard</span>
-      </footer>
+        <div class="filters" id="category-filters" aria-label="หมวดหมู่"></div>
+
+        <article class="card" id="card" aria-live="polite">
+          <div class="card-inner" id="card-inner">
+            <div class="card-meta">
+              <span class="cat-badge" id="card-cat">—</span>
+              <span class="card-index" id="card-index"></span>
+            </div>
+            <p class="card-text" id="card-text">กด “จั่วการ์ด” เพื่อเริ่ม</p>
+          </div>
+        </article>
+
+        <div class="actions">
+          <button type="button" id="btn-draw" class="primary">จั่วการ์ด</button>
+          <button type="button" id="btn-shuffle" class="secondary">สับใหม่</button>
+        </div>
+
+        <footer class="foot">
+          <span>Consent first · Soft / Medium / Hard</span>
+        </footer>
+      </section>
     </div>
     <script type="module" src="./app.js"></script>
   </body>

@@ -1,12 +1,12 @@
-# Truth or Deep
+# ใจใกล้กัน · Deep Talk
 
-Couples intimacy question cards (Truth-style) with three intensity levels:
+Couples deep-talk card game with two modes:
 
-- **soft** — เบาลง  
-- **medium** — ปกติ  
-- **hard** — แรงขึ้น  
+1. **คำถามทั่วไป (Normal)** — warm cream UI · `asset/deeptalk_couples_questions.json`
+2. **คำถาม 18+** — original dark UI · Soft / Medium / Hard  
+   (`asset/deep_sex_questions_*.json`)
 
-Questions live in `asset/deep_sex_questions_*.json`.
+On open, the app starts at **category select** (Normal vs 18+).
 
 ## Quick start (local)
 
@@ -16,7 +16,7 @@ npm start
 
 Open **http://localhost:3000**
 
-The UI loads decks as static JSON from `/asset/…`. The Node server still exposes optional APIs for tests.
+The UI loads decks as static JSON from `/asset/…`.
 
 ## Test
 
@@ -32,7 +32,7 @@ This app is static-friendly: HTML/CSS/JS + JSON. No Node runtime on Pages.
 
 ```bash
 git add .
-git commit -m "Enable static GitHub Pages deploy"
+git commit -m "Add normal Deep Talk mode + mode select"
 git branch -M main
 git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
 git push -u origin main
@@ -61,5 +61,5 @@ Relative paths are used so both root and `/REPO/` base paths work.
 - Node.js ≥ 20 (ESM), zero dependencies — local dev / tests only
 - Static UI in `public/`
 - Deck JSON in `asset/`
-- Optional API (local): `GET /api/sets`, `GET /api/deck/:soft|medium|hard`
-- Static decks: `GET /asset/deep_sex_questions_*.json`
+- Optional API (local): `GET /api/sets`, `GET /api/deck/:soft|medium|hard|normal`
+- Static decks: `GET /asset/*.json`

@@ -25,6 +25,7 @@ const SETS = {
   soft: "deep_sex_questions_soft.json",
   medium: "deep_sex_questions_medium.json",
   hard: "deep_sex_questions_hard.json",
+  normal: "deeptalk_couples_questions.json",
 };
 
 function safeJoin(base, reqPath) {
